@@ -18,9 +18,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Carnaval',
         'Identify comments',
         'Osku and contributors',
-        '10.0',
+        '10.1',
         [
-            'date'     => '2026-11-08T10:10:28+0100',
+            'date'     => '2026-12-19T10:43:37+0100',
             'requires' => [
                 ['core', '2.40'],
                 ['TemplateHelper'],
