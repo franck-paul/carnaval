@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\carnaval;
@@ -130,7 +131,8 @@ class Manage
         }
 
         // Delete CSS Class
-        if (!empty($_POST['removeaction'])
+        if (
+            !empty($_POST['removeaction'])
             && !empty($_POST['select'])
             && is_array($_POST['select'])
         ) {
@@ -212,12 +214,14 @@ class Manage
         }
 
         $head = My::jsLoad('admin.js') .
-        My::cssLoad('style.css') .
-        App::backend()->page()->jsJson('carnaval', ['delete_records' => __('Are you sure you want to delete selected CSS Classes ?')]);
+            My::cssLoad('style.css') .
+            App::backend()->page()->jsJson('carnaval', ['delete_records' => __('Are you sure you want to delete selected CSS Classes ?')]);
 
         if (!self::$add_carnaval) {
             $head .= My::jsLoad('form.js');
         }
+
+        $head .= App::backend()->page()->jsConfirmClose('config-form', 'add-css');
 
         App::backend()->page()->openModule(My::name(), $head);
 
@@ -230,8 +234,7 @@ class Manage
         echo App::backend()->notices()->getNotices();
 
         // Form
-        echo
-        (new Form('config-form'))
+        echo (new Form('config-form'))
             ->action(App::backend()->getPageURL())
             ->method('post')
             ->fields([
@@ -250,10 +253,10 @@ class Manage
                         (new Submit(['saveconfig']))
                             ->accesskey('s')
                             ->value(__('Save configuration')),
-                        ... My::hiddenFields(),
+                        ...My::hiddenFields(),
                     ]),
             ])
-        ->render();
+            ->render();
 
         // Get CSS Classes
         $metaRecord = $carnaval->getClasses();
@@ -306,8 +309,7 @@ class Manage
                 }
             }
 
-            echo
-            (new Form('classes-form'))
+            echo (new Form('classes-form'))
                 ->action(App::backend()->getPageURL())
                 ->method('post')
                 ->class('clear')
@@ -319,25 +321,25 @@ class Manage
                                 ->class('maximal')
                                 ->thead(
                                     (new Thead())
-                                    ->items([
-                                        (new Tr())
-                                            ->items([
-                                                (new Th())
-                                                    ->colspan(2)
-                                                    ->text(__('Name')),
-                                                (new Th())
-                                                    ->text(__('CSS Class')),
-                                                (new Th())
-                                                    ->text(__('Mail')),
-                                                (new Th())
-                                                    ->colspan(2)
-                                                    ->text(__('Colors')),
-                                            ]),
-                                    ])
+                                        ->items([
+                                            (new Tr())
+                                                ->items([
+                                                    (new Th())
+                                                        ->colspan(2)
+                                                        ->text(__('Name')),
+                                                    (new Th())
+                                                        ->text(__('CSS Class')),
+                                                    (new Th())
+                                                        ->text(__('Mail')),
+                                                    (new Th())
+                                                        ->colspan(2)
+                                                        ->text(__('Colors')),
+                                                ]),
+                                        ])
                                 )
                                 ->tbody(
                                     (new Tbody('classes-list'))
-                                    ->items($rows)
+                                        ->items($rows)
                                 ),
                             (new Div())
                                 ->class('two-cols')
@@ -350,19 +352,18 @@ class Manage
                                             (new Submit('removeaction', __('delete')))
                                                 ->accesskey('d')
                                                 ->class('delete'),
-                                            ... My::hiddenFields(),
+                                            ...My::hiddenFields(),
                                         ]),
                                 ]),
                         ]),
                 ])
-            ->render();
+                ->render();
         }
 
         if (!self::$add_carnaval) {
-            echo
-            (new Button('carnaval-control', __('New CSS class')))
-            ->class(['add', 'button'])
-            ->render();
+            echo (new Button('carnaval-control', __('New CSS class')))
+                ->class(['add', 'button'])
+                ->render();
         }
 
         $params = [];
@@ -371,8 +372,7 @@ class Manage
             $params = ['id' => (string) $id];
         }
 
-        echo
-        (new Form('add-css'))
+        echo (new Form('add-css'))
             ->action(App::backend()->getPageURL())
             ->method('post')
             ->items([
@@ -390,7 +390,7 @@ class Manage
                                             '<abbr title="' . __('Required field') . '">*</abbr> ' . __('Name:'),
                                             Label::OUTSIDE_LABEL_BEFORE
                                         ))
-                                        ->class('required')
+                                            ->class('required')
                                     ),
                             ]),
                         (new Para())
@@ -403,7 +403,7 @@ class Manage
                                             '<abbr title="' . __('Required field') . '">*</abbr> ' . __('CSS Class:'),
                                             Label::OUTSIDE_LABEL_BEFORE
                                         ))
-                                        ->class('required')
+                                            ->class('required')
                                     ),
                             ]),
                         (new Para())
@@ -416,7 +416,7 @@ class Manage
                                             '<abbr title="' . __('Required field') . '">*</abbr> ' . __('Mail:'),
                                             Label::OUTSIDE_LABEL_BEFORE
                                         ))
-                                        ->class('required')
+                                            ->class('required')
                                     ),
                             ]),
                         (new Para())
@@ -435,11 +435,11 @@ class Manage
                             ->items([
                                 (new Submit('carnaval_class', $button))
                                     ->accesskey('a'),
-                                ... My::hiddenFields($params),
+                                ...My::hiddenFields($params),
                             ]),
                     ]),
             ])
-        ->render();
+            ->render();
 
         App::backend()->page()->helpBlock('carnaval');
 
